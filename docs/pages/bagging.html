@@ -65,9 +65,10 @@
                     <span class="section-name">Bagging.__init__</span>
                 </h3>
                 <div class="section-content">
-                    <pre class="code-block"><code class="language-python" data-section="fn-Bagging-__init__">    def __init__(self, k, n):
+                    <pre class="code-block"><code class="language-python" data-section="fn-Bagging-__init__">    def __init__(self, k, n, m=None):
         self.k = k
         self.n = n
+        self.m = m
         self.trees = [DecisionTree() for _ in range(n)]
 </code></pre>
                 </div>
@@ -85,19 +86,19 @@
         reps = repeat_bootstrap(Xy, self.k, self.n)
         for i in range(self.n):
             X, y = split(reps[i], idx)  # idx is f + 1 - 1 = f
-            self.trees[i].fit(X, ascend(y))
+            self.trees[i].fit(X, ascend(y), self.m)
 </code></pre>
                     <aside class="margin-notes" data-section="fn-Bagging-fit">
-                        <div class="margin-note" data-line="2" data-absolute-line="14">
-                            <span class="note-line-ref">l.14</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="15">
+                            <span class="note-line-ref">l.15</span>
                             <span class="note-text">f: features</span>
                         </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="15">
-                            <span class="note-line-ref">l.15</span>
+                        <div class="margin-note" data-line="3" data-absolute-line="16">
+                            <span class="note-line-ref">l.16</span>
                             <span class="note-text">concat for convenience, sampling over 1 population</span>
                         </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="18">
-                            <span class="note-line-ref">l.18</span>
+                        <div class="margin-note" data-line="6" data-absolute-line="19">
+                            <span class="note-line-ref">l.19</span>
                             <span class="note-text">idx is f + 1 - 1 = f</span>
                         </div>
                     </aside>
@@ -131,36 +132,36 @@
         return y
 </code></pre>
                     <aside class="margin-notes" data-section="fn-Bagging-predict">
-                        <div class="margin-note" data-line="2" data-absolute-line="22">
-                            <span class="note-line-ref">l.22</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="23">
+                            <span class="note-line-ref">l.23</span>
                             <span class="note-text">z : array: each element is preds of a tree</span>
                         </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="23">
-                            <span class="note-line-ref">l.23</span>
+                        <div class="margin-note" data-line="3" data-absolute-line="24">
+                            <span class="note-line-ref">l.24</span>
                             <span class="note-text">zz : one element of z: preds of a tree</span>
                         </div>
-                        <div class="margin-note" data-line="4" data-absolute-line="24">
-                            <span class="note-line-ref">l.24</span>
+                        <div class="margin-note" data-line="4" data-absolute-line="25">
+                            <span class="note-line-ref">l.25</span>
                             <span class="note-text">tz : transposed z, each element is preds of a sample accross trees</span>
                         </div>
-                        <div class="margin-note" data-line="5" data-absolute-line="25">
-                            <span class="note-line-ref">l.25</span>
+                        <div class="margin-note" data-line="5" data-absolute-line="26">
+                            <span class="note-line-ref">l.26</span>
                             <span class="note-text">tzz: one element of tz: preds of a sample accorss trees</span>
                         </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="26">
-                            <span class="note-line-ref">l.26</span>
+                        <div class="margin-note" data-line="6" data-absolute-line="27">
+                            <span class="note-line-ref">l.27</span>
                             <span class="note-text">y : final preds after voting: each element is the pred of a single sample</span>
                         </div>
-                        <div class="margin-note" data-line="7" data-absolute-line="27">
-                            <span class="note-line-ref">l.27</span>
+                        <div class="margin-note" data-line="7" data-absolute-line="28">
+                            <span class="note-line-ref">l.28</span>
                             <span class="note-text">yy : one element of y: the pred of a single sample</span>
                         </div>
-                        <div class="margin-note" data-line="14" data-absolute-line="34">
-                            <span class="note-line-ref">l.34</span>
+                        <div class="margin-note" data-line="14" data-absolute-line="35">
+                            <span class="note-line-ref">l.35</span>
                             <span class="note-text">votings</span>
                         </div>
-                        <div class="margin-note" data-line="15" data-absolute-line="35">
-                            <span class="note-line-ref">l.35</span>
+                        <div class="margin-note" data-line="15" data-absolute-line="36">
+                            <span class="note-line-ref">l.36</span>
                             <span class="note-text">transpose to iterate column-wise</span>
                         </div>
                     </aside>
@@ -174,8 +175,6 @@
                 </h3>
                 <div class="section-content has-notes">
                     <pre class="code-block"><code class="language-python" data-section="fn-__main__">if __name__ == &quot;__main__&quot;:
-    bagging = Bagging(k=4, n=5)
-
     # temperature (celsius), humidity (%)
     X = [
         [15, 40],
@@ -187,22 +186,24 @@
     # play outside?
     y = [1, 1, 0, 0]
 
+    bagging = Bagging(k=4, n=5)
+
     bagging.fit(X, y)
 
     yy = bagging.predict([[25, 30], [35, 55], [30, 60]])
     print(yy)  # [1, 0, 0]
 </code></pre>
                     <aside class="margin-notes" data-section="fn-__main__">
-                        <div class="margin-note" data-line="4" data-absolute-line="45">
-                            <span class="note-line-ref">l.45</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="44">
+                            <span class="note-line-ref">l.44</span>
                             <span class="note-text">temperature (celsius), humidity (%)</span>
                         </div>
-                        <div class="margin-note" data-line="12" data-absolute-line="53">
-                            <span class="note-line-ref">l.53</span>
+                        <div class="margin-note" data-line="10" data-absolute-line="52">
+                            <span class="note-line-ref">l.52</span>
                             <span class="note-text">play outside?</span>
                         </div>
-                        <div class="margin-note" data-line="18" data-absolute-line="59">
-                            <span class="note-line-ref">l.59</span>
+                        <div class="margin-note" data-line="18" data-absolute-line="60">
+                            <span class="note-line-ref">l.60</span>
                             <span class="note-text">[1, 0, 0]</span>
                         </div>
                     </aside>

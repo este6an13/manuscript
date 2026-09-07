@@ -11,18 +11,8 @@
     <link rel="stylesheet" href="../css/manuscript.css">
     <script>
         window.MANUSCRIPT_IMPORTS = {
-    "arrays": "arrays.html",
-    "ascend": "arrays.html#fn-ascend",
-    "concat": "arrays.html#fn-concat",
-    "deepen": "arrays.html#fn-deepen",
-    "most_frequent": "arrays.html#fn-most_frequent",
-    "split": "arrays.html#fn-split",
-    "decision_tree": "decision_tree.html",
-    "DecisionTree": "decision_tree.html#fn-DecisionTree",
-    "linear_algebra": "linear_algebra.html",
-    "t": "linear_algebra.html#fn-t",
-    "sampling": "sampling.html",
-    "repeat_bootstrap": "sampling.html#fn-repeat_bootstrap"
+    "bagging": "bagging.html",
+    "Bagging": "bagging.html#fn-Bagging"
 };
     </script>
 </head>
@@ -47,134 +37,13 @@
         <section class="codex-chapter" id="source">
             <h2 class="chapter-heading">The Source</h2>
 
-            <section class="codex-section" id="fn-RandomForest">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ I</span>
-                    <span class="section-name">class RandomForest</span>
-                </h3>
-                <div class="section-content">
-                    <pre class="code-block"><code class="language-python" data-section="fn-RandomForest">class RandomForest:
-</code></pre>
-                </div>
-            </section>
-
-            <section class="codex-section" id="fn-RandomForest-__init__">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ II</span>
-                    <span class="section-name">RandomForest.__init__</span>
-                </h3>
-                <div class="section-content">
-                    <pre class="code-block"><code class="language-python" data-section="fn-RandomForest-__init__">    def __init__(self, k, n):
-        self.k = k
-        self.n = n
-        self.trees = [DecisionTree() for _ in range(n)]
-</code></pre>
-                </div>
-            </section>
-
-            <section class="codex-section" id="fn-RandomForest-fit">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ III</span>
-                    <span class="section-name">RandomForest.fit</span>
-                </h3>
-                <div class="section-content has-notes">
-                    <pre class="code-block"><code class="language-python" data-section="fn-RandomForest-fit">    def fit(self, X, y, m):
-        idx = len(X[0])  # f: features
-        Xy = concat(X, deepen(y))  # concat for convenience, sampling over 1 population
-        reps = repeat_bootstrap(Xy, self.k, self.n)
-        for i in range(self.n):
-            X, y = split(reps[i], idx)  # idx is f + 1 - 1 = f
-            self.trees[i].fit(X, ascend(y), m)
-</code></pre>
-                    <aside class="margin-notes" data-section="fn-RandomForest-fit">
-                        <div class="margin-note" data-line="2" data-absolute-line="14">
-                            <span class="note-line-ref">l.14</span>
-                            <span class="note-text">f: features</span>
-                        </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="15">
-                            <span class="note-line-ref">l.15</span>
-                            <span class="note-text">concat for convenience, sampling over 1 population</span>
-                        </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="18">
-                            <span class="note-line-ref">l.18</span>
-                            <span class="note-text">idx is f + 1 - 1 = f</span>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <section class="codex-section" id="fn-RandomForest-predict">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ IV</span>
-                    <span class="section-name">RandomForest.predict</span>
-                </h3>
-                <div class="section-content has-notes">
-                    <pre class="code-block"><code class="language-python" data-section="fn-RandomForest-predict">    def predict(self, X):
-        # z : array: each element is preds of a tree
-        # zz : one element of z: preds of a tree
-        # tz : transposed z, each element is preds of a sample accross trees
-        # tzz: one element of tz: preds of a sample accorss trees
-        # y : final preds after voting: each element is the pred of a single sample
-        # yy : one element of y: the pred of a single sample
-        y = []
-        z = []
-        for i in range(self.n):
-            zz = self.trees[i].predict(X)
-            z.append(zz)
-
-        # votings
-        tz = t(z)  # transpose to iterate column-wise
-        for tzz in tz:
-            yy = most_frequent(tzz)
-            y.append(yy)
-        return y
-</code></pre>
-                    <aside class="margin-notes" data-section="fn-RandomForest-predict">
-                        <div class="margin-note" data-line="2" data-absolute-line="22">
-                            <span class="note-line-ref">l.22</span>
-                            <span class="note-text">z : array: each element is preds of a tree</span>
-                        </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="23">
-                            <span class="note-line-ref">l.23</span>
-                            <span class="note-text">zz : one element of z: preds of a tree</span>
-                        </div>
-                        <div class="margin-note" data-line="4" data-absolute-line="24">
-                            <span class="note-line-ref">l.24</span>
-                            <span class="note-text">tz : transposed z, each element is preds of a sample accross trees</span>
-                        </div>
-                        <div class="margin-note" data-line="5" data-absolute-line="25">
-                            <span class="note-line-ref">l.25</span>
-                            <span class="note-text">tzz: one element of tz: preds of a sample accorss trees</span>
-                        </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="26">
-                            <span class="note-line-ref">l.26</span>
-                            <span class="note-text">y : final preds after voting: each element is the pred of a single sample</span>
-                        </div>
-                        <div class="margin-note" data-line="7" data-absolute-line="27">
-                            <span class="note-line-ref">l.27</span>
-                            <span class="note-text">yy : one element of y: the pred of a single sample</span>
-                        </div>
-                        <div class="margin-note" data-line="14" data-absolute-line="34">
-                            <span class="note-line-ref">l.34</span>
-                            <span class="note-text">votings</span>
-                        </div>
-                        <div class="margin-note" data-line="15" data-absolute-line="35">
-                            <span class="note-line-ref">l.35</span>
-                            <span class="note-text">transpose to iterate column-wise</span>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
             <section class="codex-section" id="fn-__main__">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ V</span>
+                    <span class="section-numeral">§ I</span>
                     <span class="section-name">Demonstration</span>
                 </h3>
                 <div class="section-content has-notes">
                     <pre class="code-block"><code class="language-python" data-section="fn-__main__">if __name__ == &quot;__main__&quot;:
-    forest = RandomForest(k=4, n=5)
-
     # temperature (celsius), humidity (%)
     X = [
         [15, 40],
@@ -190,34 +59,36 @@
     # m = max(1, int(sqrt(p)))
     m = 2  # I&#x27;ll use 2 for this example because I only have 2 features
 
-    forest.fit(X, y, m)
+    forest = Bagging(k=4, n=5, m=m)
+
+    forest.fit(X, y)
 
     yy = forest.predict([[25, 30], [35, 55], [30, 60]])
     print(yy)  # [1, 0, 0]
 </code></pre>
                     <aside class="margin-notes" data-section="fn-__main__">
-                        <div class="margin-note" data-line="4" data-absolute-line="45">
-                            <span class="note-line-ref">l.45</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="4">
+                            <span class="note-line-ref">l.4</span>
                             <span class="note-text">temperature (celsius), humidity (%)</span>
                         </div>
-                        <div class="margin-note" data-line="12" data-absolute-line="53">
-                            <span class="note-line-ref">l.53</span>
+                        <div class="margin-note" data-line="10" data-absolute-line="12">
+                            <span class="note-line-ref">l.12</span>
                             <span class="note-text">play outside?</span>
                         </div>
-                        <div class="margin-note" data-line="15" data-absolute-line="56">
-                            <span class="note-line-ref">l.56</span>
+                        <div class="margin-note" data-line="13" data-absolute-line="15">
+                            <span class="note-line-ref">l.15</span>
                             <span class="note-text">p = len(X[0])  # number of features</span>
                         </div>
-                        <div class="margin-note" data-line="16" data-absolute-line="57">
-                            <span class="note-line-ref">l.57</span>
+                        <div class="margin-note" data-line="14" data-absolute-line="16">
+                            <span class="note-line-ref">l.16</span>
                             <span class="note-text">m = max(1, int(sqrt(p)))</span>
                         </div>
-                        <div class="margin-note" data-line="17" data-absolute-line="58">
-                            <span class="note-line-ref">l.58</span>
+                        <div class="margin-note" data-line="15" data-absolute-line="17">
+                            <span class="note-line-ref">l.17</span>
                             <span class="note-text">I&#x27;ll use 2 for this example because I only have 2 features</span>
                         </div>
-                        <div class="margin-note" data-line="22" data-absolute-line="63">
-                            <span class="note-line-ref">l.63</span>
+                        <div class="margin-note" data-line="22" data-absolute-line="24">
+                            <span class="note-line-ref">l.24</span>
                             <span class="note-text">[1, 0, 0]</span>
                         </div>
                     </aside>

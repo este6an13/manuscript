@@ -587,8 +587,6 @@
                 </h3>
                 <div class="section-content has-notes">
                     <pre class="code-block"><code class="language-python" data-section="fn-__main__">if __name__ == &quot;__main__&quot;:
-    dt = DecisionTree()
-
     # temperature (celsius), humidity (%)
     X = [
         [15, 40],
@@ -599,6 +597,8 @@
 
     # play outside?
     y = [1, 1, 0, 0]
+
+    dt = DecisionTree()
 
     dt.fit(X, y)
 
@@ -611,12 +611,12 @@
     print(yy)  # [1, 0, 0]
 </code></pre>
                     <aside class="margin-notes" data-section="fn-__main__">
-                        <div class="margin-note" data-line="4" data-absolute-line="198">
-                            <span class="note-line-ref">l.198</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="196">
+                            <span class="note-line-ref">l.196</span>
                             <span class="note-text">temperature (celsius), humidity (%)</span>
                         </div>
-                        <div class="margin-note" data-line="12" data-absolute-line="206">
-                            <span class="note-line-ref">l.206</span>
+                        <div class="margin-note" data-line="10" data-absolute-line="204">
+                            <span class="note-line-ref">l.204</span>
                             <span class="note-text">play outside?</span>
                         </div>
                         <div class="margin-note" data-line="18" data-absolute-line="212">

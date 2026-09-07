@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from collections import Counter
 from random import sample
 
+from arrays.utils import most_frequent
 from linear_algebra.utils import t
 
 
@@ -127,7 +127,7 @@ class DecisionTree:
 
     # helper function to get the most frequent class (value) of a labels vector (y)
     def _top_class(self, y) -> int:
-        return Counter(y).most_common(1)[0][0]  # ('class', freq)[0] -> 'class'
+        return most_frequent(y)
 
     # helper to organize stopping conditions: used by _build_tree (fitting/training procedure)
     def _stopping_conditions(self):

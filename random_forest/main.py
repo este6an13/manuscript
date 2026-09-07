@@ -1,28 +1,7 @@
-from collections import Counter
-from math import sqrt
-from random import choices
-
-from arrays.utils import ascend, concat, deepen, split
+from arrays.utils import ascend, concat, deepen, most_frequent, split
 from decision_tree.main import DecisionTree
 from linear_algebra.utils import t
-
-
-# X : population; k : sample size
-def bootstrap(X, k):
-    return choices(X, k=k)  # "choices" for sampling with replacement
-
-
-# repeat bootstrap sampling n times
-def repeat_bootstrap(X, k, n):
-    reps = []
-    for _ in range(n):
-        reps.append(bootstrap(X, k=k))
-    return reps
-
-
-def most_frequent(y) -> int:
-    # sorting to deterministically pick lowest class if ties
-    return Counter(sorted(y)).most_common(1)[0][0]
+from sampling.utils import repeat_bootstrap
 
 
 class RandomForest:
@@ -74,8 +53,9 @@ if __name__ == "__main__":
     # play outside?
     y = [1, 1, 0, 0]
 
-    p = len(X[0])  # number of features
-    m = max(1, int(sqrt(p)))
+    # p = len(X[0])  # number of features
+    # m = max(1, int(sqrt(p)))
+    m = 2  # I'll use 2 for this example because I only have 2 features
 
     forest.fit(X, y, m)
 

@@ -1,27 +1,7 @@
-from collections import Counter
-from random import choices
-
-from arrays.utils import ascend, concat, deepen, split
+from arrays.utils import ascend, concat, deepen, most_frequent, split
 from decision_tree.main import DecisionTree
 from linear_algebra.utils import t
-
-
-# X : population; k : sample size
-def bootstrap(X, k):
-    return choices(X, k=k)  # "choices" for sampling with replacement
-
-
-# repeat bootstrap sampling n times
-def repeat_bootstrap(X, k, n):
-    reps = []
-    for _ in range(n):
-        reps.append(bootstrap(X, k=k))
-    return reps
-
-
-def most_frequent(y) -> int:
-    # sorting to deterministically pick lowest class if ties
-    return Counter(sorted(y)).most_common(1)[0][0]
+from sampling.utils import repeat_bootstrap
 
 
 class Bagging:

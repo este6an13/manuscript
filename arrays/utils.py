@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 # [1, 1, 1] -> [[1], [1], [1]]
 def deepen(y):  # to me it feels like go deeper, so I chose this name
     res = []
@@ -32,3 +35,8 @@ def split(AB, idx):
         A.append(ab[:idx])
         B.append(ab[idx:])
     return A, B
+
+
+def most_frequent(y) -> int:
+    # sorting to deterministically pick lowest class if ties
+    return Counter(sorted(y)).most_common(1)[0][0]  # (e, freq)[0] -> e

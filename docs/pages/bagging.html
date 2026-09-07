@@ -15,11 +15,14 @@
     "ascend": "arrays.html#fn-ascend",
     "concat": "arrays.html#fn-concat",
     "deepen": "arrays.html#fn-deepen",
+    "most_frequent": "arrays.html#fn-most_frequent",
     "split": "arrays.html#fn-split",
     "decision_tree": "decision_tree.html",
     "DecisionTree": "decision_tree.html#fn-DecisionTree",
     "linear_algebra": "linear_algebra.html",
-    "t": "linear_algebra.html#fn-t"
+    "t": "linear_algebra.html#fn-t",
+    "sampling": "sampling.html",
+    "repeat_bootstrap": "sampling.html#fn-repeat_bootstrap"
 };
     </script>
 </head>
@@ -45,73 +48,9 @@
         <section class="codex-chapter" id="source">
             <h2 class="chapter-heading">The Source</h2>
 
-            <section class="codex-section" id="fn-bootstrap">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ I</span>
-                    <span class="section-name">bootstrap</span>
-                </h3>
-                <div class="section-content has-notes">
-                    <pre class="code-block"><code class="language-python" data-section="fn-bootstrap"># X : population; k : sample size
-def bootstrap(X, k):
-    return choices(X, k=k)  # &quot;choices&quot; for sampling with replacement
-</code></pre>
-                    <aside class="margin-notes" data-section="fn-bootstrap">
-                        <div class="margin-note" data-line="1" data-absolute-line="9">
-                            <span class="note-line-ref">l.9</span>
-                            <span class="note-text">X : population; k : sample size</span>
-                        </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="11">
-                            <span class="note-line-ref">l.11</span>
-                            <span class="note-text">&quot;choices&quot; for sampling with replacement</span>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <section class="codex-section" id="fn-repeat_bootstrap">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ II</span>
-                    <span class="section-name">repeat_bootstrap</span>
-                </h3>
-                <div class="section-content has-notes">
-                    <pre class="code-block"><code class="language-python" data-section="fn-repeat_bootstrap"># repeat bootstrap sampling n times
-def repeat_bootstrap(X, k, n):
-    reps = []
-    for _ in range(n):
-        reps.append(bootstrap(X, k=k))
-    return reps
-</code></pre>
-                    <aside class="margin-notes" data-section="fn-repeat_bootstrap">
-                        <div class="margin-note" data-line="1" data-absolute-line="14">
-                            <span class="note-line-ref">l.14</span>
-                            <span class="note-text">repeat bootstrap sampling n times</span>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
-            <section class="codex-section" id="fn-most_frequent">
-                <h3 class="section-heading">
-                    <span class="section-numeral">§ III</span>
-                    <span class="section-name">most_frequent</span>
-                </h3>
-                <div class="section-content has-notes">
-                    <pre class="code-block"><code class="language-python" data-section="fn-most_frequent">def most_frequent(y) -&gt; int:
-    # sorting to deterministically pick lowest class if ties
-    return Counter(sorted(y)).most_common(1)[0][0]
-</code></pre>
-                    <aside class="margin-notes" data-section="fn-most_frequent">
-                        <div class="margin-note" data-line="2" data-absolute-line="23">
-                            <span class="note-line-ref">l.23</span>
-                            <span class="note-text">sorting to deterministically pick lowest class if ties</span>
-                        </div>
-                    </aside>
-                </div>
-            </section>
-
             <section class="codex-section" id="fn-Bagging">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ IV</span>
+                    <span class="section-numeral">§ I</span>
                     <span class="section-name">class Bagging</span>
                 </h3>
                 <div class="section-content">
@@ -122,7 +61,7 @@ def repeat_bootstrap(X, k, n):
 
             <section class="codex-section" id="fn-Bagging-__init__">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ V</span>
+                    <span class="section-numeral">§ II</span>
                     <span class="section-name">Bagging.__init__</span>
                 </h3>
                 <div class="section-content">
@@ -136,7 +75,7 @@ def repeat_bootstrap(X, k, n):
 
             <section class="codex-section" id="fn-Bagging-fit">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ VI</span>
+                    <span class="section-numeral">§ III</span>
                     <span class="section-name">Bagging.fit</span>
                 </h3>
                 <div class="section-content has-notes">
@@ -149,16 +88,16 @@ def repeat_bootstrap(X, k, n):
             self.trees[i].fit(X, ascend(y))
 </code></pre>
                     <aside class="margin-notes" data-section="fn-Bagging-fit">
-                        <div class="margin-note" data-line="2" data-absolute-line="34">
-                            <span class="note-line-ref">l.34</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="14">
+                            <span class="note-line-ref">l.14</span>
                             <span class="note-text">f: features</span>
                         </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="35">
-                            <span class="note-line-ref">l.35</span>
+                        <div class="margin-note" data-line="3" data-absolute-line="15">
+                            <span class="note-line-ref">l.15</span>
                             <span class="note-text">concat for convenience, sampling over 1 population</span>
                         </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="38">
-                            <span class="note-line-ref">l.38</span>
+                        <div class="margin-note" data-line="6" data-absolute-line="18">
+                            <span class="note-line-ref">l.18</span>
                             <span class="note-text">idx is f + 1 - 1 = f</span>
                         </div>
                     </aside>
@@ -167,7 +106,7 @@ def repeat_bootstrap(X, k, n):
 
             <section class="codex-section" id="fn-Bagging-predict">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ VII</span>
+                    <span class="section-numeral">§ IV</span>
                     <span class="section-name">Bagging.predict</span>
                 </h3>
                 <div class="section-content has-notes">
@@ -192,36 +131,36 @@ def repeat_bootstrap(X, k, n):
         return y
 </code></pre>
                     <aside class="margin-notes" data-section="fn-Bagging-predict">
-                        <div class="margin-note" data-line="2" data-absolute-line="42">
-                            <span class="note-line-ref">l.42</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="22">
+                            <span class="note-line-ref">l.22</span>
                             <span class="note-text">z : array: each element is preds of a tree</span>
                         </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="43">
-                            <span class="note-line-ref">l.43</span>
+                        <div class="margin-note" data-line="3" data-absolute-line="23">
+                            <span class="note-line-ref">l.23</span>
                             <span class="note-text">zz : one element of z: preds of a tree</span>
                         </div>
-                        <div class="margin-note" data-line="4" data-absolute-line="44">
-                            <span class="note-line-ref">l.44</span>
+                        <div class="margin-note" data-line="4" data-absolute-line="24">
+                            <span class="note-line-ref">l.24</span>
                             <span class="note-text">tz : transposed z, each element is preds of a sample accross trees</span>
                         </div>
-                        <div class="margin-note" data-line="5" data-absolute-line="45">
-                            <span class="note-line-ref">l.45</span>
+                        <div class="margin-note" data-line="5" data-absolute-line="25">
+                            <span class="note-line-ref">l.25</span>
                             <span class="note-text">tzz: one element of tz: preds of a sample accorss trees</span>
                         </div>
-                        <div class="margin-note" data-line="6" data-absolute-line="46">
-                            <span class="note-line-ref">l.46</span>
+                        <div class="margin-note" data-line="6" data-absolute-line="26">
+                            <span class="note-line-ref">l.26</span>
                             <span class="note-text">y : final preds after voting: each element is the pred of a single sample</span>
                         </div>
-                        <div class="margin-note" data-line="7" data-absolute-line="47">
-                            <span class="note-line-ref">l.47</span>
+                        <div class="margin-note" data-line="7" data-absolute-line="27">
+                            <span class="note-line-ref">l.27</span>
                             <span class="note-text">yy : one element of y: the pred of a single sample</span>
                         </div>
-                        <div class="margin-note" data-line="14" data-absolute-line="54">
-                            <span class="note-line-ref">l.54</span>
+                        <div class="margin-note" data-line="14" data-absolute-line="34">
+                            <span class="note-line-ref">l.34</span>
                             <span class="note-text">votings</span>
                         </div>
-                        <div class="margin-note" data-line="15" data-absolute-line="55">
-                            <span class="note-line-ref">l.55</span>
+                        <div class="margin-note" data-line="15" data-absolute-line="35">
+                            <span class="note-line-ref">l.35</span>
                             <span class="note-text">transpose to iterate column-wise</span>
                         </div>
                     </aside>
@@ -230,7 +169,7 @@ def repeat_bootstrap(X, k, n):
 
             <section class="codex-section" id="fn-__main__">
                 <h3 class="section-heading">
-                    <span class="section-numeral">§ VIII</span>
+                    <span class="section-numeral">§ V</span>
                     <span class="section-name">Demonstration</span>
                 </h3>
                 <div class="section-content has-notes">
@@ -254,16 +193,16 @@ def repeat_bootstrap(X, k, n):
     print(yy)  # [1, 0, 0]
 </code></pre>
                     <aside class="margin-notes" data-section="fn-__main__">
-                        <div class="margin-note" data-line="4" data-absolute-line="65">
-                            <span class="note-line-ref">l.65</span>
+                        <div class="margin-note" data-line="4" data-absolute-line="45">
+                            <span class="note-line-ref">l.45</span>
                             <span class="note-text">temperature (celsius), humidity (%)</span>
                         </div>
-                        <div class="margin-note" data-line="12" data-absolute-line="73">
-                            <span class="note-line-ref">l.73</span>
+                        <div class="margin-note" data-line="12" data-absolute-line="53">
+                            <span class="note-line-ref">l.53</span>
                             <span class="note-text">play outside?</span>
                         </div>
-                        <div class="margin-note" data-line="18" data-absolute-line="79">
-                            <span class="note-line-ref">l.79</span>
+                        <div class="margin-note" data-line="18" data-absolute-line="59">
+                            <span class="note-line-ref">l.59</span>
                             <span class="note-text">[1, 0, 0]</span>
                         </div>
                     </aside>

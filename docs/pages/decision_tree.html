@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="../css/manuscript.css">
     <script>
         window.MANUSCRIPT_IMPORTS = {
+    "arrays": "arrays.html",
+    "most_frequent": "arrays.html#fn-most_frequent",
     "linear_algebra": "linear_algebra.html",
     "t": "linear_algebra.html#fn-t"
 };
@@ -390,16 +392,12 @@
                 <div class="section-content has-notes">
                     <pre class="code-block"><code class="language-python" data-section="fn-DecisionTree-_top_class">    # helper function to get the most frequent class (value) of a labels vector (y)
     def _top_class(self, y) -&gt; int:
-        return Counter(y).most_common(1)[0][0]  # (&#x27;class&#x27;, freq)[0] -&gt; &#x27;class&#x27;
+        return most_frequent(y)
 </code></pre>
                     <aside class="margin-notes" data-section="fn-DecisionTree-_top_class">
                         <div class="margin-note" data-line="1" data-absolute-line="128">
                             <span class="note-line-ref">l.128</span>
                             <span class="note-text">helper function to get the most frequent class (value) of a labels vector (y)</span>
-                        </div>
-                        <div class="margin-note" data-line="3" data-absolute-line="130">
-                            <span class="note-line-ref">l.130</span>
-                            <span class="note-text">(&#x27;class&#x27;, freq)[0] -&gt; &#x27;class&#x27;</span>
                         </div>
                     </aside>
                 </div>

@@ -48,12 +48,12 @@ def deepen(y):  # to me it feels like go deeper, so I chose this name
     return res
 </code></pre>
                     <aside class="margin-notes" data-section="fn-deepen">
-                        <div class="margin-note" data-line="1" data-absolute-line="1">
-                            <span class="note-line-ref">l.1</span>
+                        <div class="margin-note" data-line="1" data-absolute-line="4">
+                            <span class="note-line-ref">l.4</span>
                             <span class="note-text">[1, 1, 1] -&gt; [[1], [1], [1]]</span>
                         </div>
-                        <div class="margin-note" data-line="2" data-absolute-line="2">
-                            <span class="note-line-ref">l.2</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="5">
+                            <span class="note-line-ref">l.5</span>
                             <span class="note-text">to me it feels like go deeper, so I chose this name</span>
                         </div>
                     </aside>
@@ -74,12 +74,12 @@ def ascend(y):  # just the opposite of deepen
     return res
 </code></pre>
                     <aside class="margin-notes" data-section="fn-ascend">
-                        <div class="margin-note" data-line="1" data-absolute-line="9">
-                            <span class="note-line-ref">l.9</span>
+                        <div class="margin-note" data-line="1" data-absolute-line="12">
+                            <span class="note-line-ref">l.12</span>
                             <span class="note-text">[[1], [1], [1]] -&gt; [1, 1, 1]</span>
                         </div>
-                        <div class="margin-note" data-line="2" data-absolute-line="10">
-                            <span class="note-line-ref">l.10</span>
+                        <div class="margin-note" data-line="2" data-absolute-line="13">
+                            <span class="note-line-ref">l.13</span>
                             <span class="note-text">just the opposite of deepen</span>
                         </div>
                     </aside>
@@ -119,6 +119,29 @@ def ascend(y):  # just the opposite of deepen
         B.append(ab[idx:])
     return A, B
 </code></pre>
+                </div>
+            </section>
+
+            <section class="codex-section" id="fn-most_frequent">
+                <h3 class="section-heading">
+                    <span class="section-numeral">§ V</span>
+                    <span class="section-name">most_frequent</span>
+                </h3>
+                <div class="section-content has-notes">
+                    <pre class="code-block"><code class="language-python" data-section="fn-most_frequent">def most_frequent(y) -&gt; int:
+    # sorting to deterministically pick lowest class if ties
+    return Counter(sorted(y)).most_common(1)[0][0]  # (e, freq)[0] -&gt; e
+</code></pre>
+                    <aside class="margin-notes" data-section="fn-most_frequent">
+                        <div class="margin-note" data-line="2" data-absolute-line="41">
+                            <span class="note-line-ref">l.41</span>
+                            <span class="note-text">sorting to deterministically pick lowest class if ties</span>
+                        </div>
+                        <div class="margin-note" data-line="3" data-absolute-line="42">
+                            <span class="note-line-ref">l.42</span>
+                            <span class="note-text">(e, freq)[0] -&gt; e</span>
+                        </div>
+                    </aside>
                 </div>
             </section>
         </section>

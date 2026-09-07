@@ -5,9 +5,10 @@ from sampling.utils import repeat_bootstrap
 
 
 class Bagging:
-    def __init__(self, k, n):
+    def __init__(self, k, n, m=None):
         self.k = k
         self.n = n
+        self.m = m
         self.trees = [DecisionTree() for _ in range(n)]
 
     def fit(self, X, y):
@@ -16,7 +17,7 @@ class Bagging:
         reps = repeat_bootstrap(Xy, self.k, self.n)
         for i in range(self.n):
             X, y = split(reps[i], idx)  # idx is f + 1 - 1 = f
-            self.trees[i].fit(X, ascend(y))
+            self.trees[i].fit(X, ascend(y), self.m)
 
     def predict(self, X):
         # z : array: each element is preds of a tree
@@ -40,8 +41,6 @@ class Bagging:
 
 
 if __name__ == "__main__":
-    bagging = Bagging(k=4, n=5)
-
     # temperature (celsius), humidity (%)
     X = [
         [15, 40],
@@ -52,6 +51,8 @@ if __name__ == "__main__":
 
     # play outside?
     y = [1, 1, 0, 0]
+
+    bagging = Bagging(k=4, n=5)
 
     bagging.fit(X, y)
 

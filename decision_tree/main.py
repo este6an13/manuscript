@@ -193,8 +193,6 @@ class DecisionTree:
 
 
 if __name__ == "__main__":
-    dt = DecisionTree()
-
     # temperature (celsius), humidity (%)
     X = [
         [15, 40],
@@ -205,6 +203,8 @@ if __name__ == "__main__":
 
     # play outside?
     y = [1, 1, 0, 0]
+
+    dt = DecisionTree()
 
     dt.fit(X, y)
 

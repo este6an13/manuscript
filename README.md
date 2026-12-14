@@ -2,7 +2,7 @@
 
 > **"Reclaiming understanding in an era where code generation is abundant."**
 
-**Manuscript** is a personal notebook and codebase dedicated to collecting algorithms written entirely from first principles, by hand (typewritten). 
+**Manuscript** is a personal notebook and codebase dedicated to collecting algorithms written entirely from first principles, by hand (typewritten).
 
 This repository serves as a deliberate practice space to master the intersections of **Computer Science, Mathematics, and Statistics**. By implementing these algorithms step-by-step, I want to build deep intuition for the mechanisms underlying modern software and artificial intelligence.
 
@@ -29,6 +29,7 @@ Here is the current index of implemented algorithms and concepts:
 | **Geometry** | **Geometry Utilities** | Basic geometric calculations, including element-wise Euclidean distance for arbitrary dimensions, implemented from scratch. | [`/geometry`](./geometry) |
 | **Classification / ML** | **Decision Tree** | Recursive, greedy tree-based classifier that splits data on features to minimize impurity, predicting via majority class at each leaf. | [`/decision_tree`](./decision_tree) |
 | **Ensemble / ML** | **Bagging (Bootstrap Aggregating)** | Ensemble method that trains multiple decision trees on bootstrap-resampled data and aggregates their predictions via majority vote, reducing variance. | [`/bagging`](./bagging) |
+| **Statistics / Estimation** | **Maximum Likelihood Estimation (MLE)** | Symbolic derivation of the MLE for a Bernoulli random variable with SymPy, replicating the pen-and-paper steps from the PMF to the log-likelihood, its derivative, and the estimator p̂ = k/n. | [`/mle`](./mle) |
 
 ---
 
